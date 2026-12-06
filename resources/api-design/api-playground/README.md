@@ -100,3 +100,64 @@ interface contracts and performance trade-offs.
 
 Implemented and successfully tested the REST endpoint.
 Resolved an HTTP 404 by correcting the controller annotation.
+
+## Environment Setup
+
+### Prerequisites
+
+- Java Development Kit (JDK) 21 LTS
+- Apache Maven or Maven Wrapper
+- Git
+- VS Code or IntelliJ IDEA
+
+### Windows
+
+Install Eclipse Temurin JDK 21 and verify the installation:
+
+    java -version
+    javac -version
+
+The Maven Wrapper is included in the project.
+A standalone Maven installation is optional.
+
+### Linux (RHEL / WSL2)
+
+Install OpenJDK 21 and Apache Maven:
+
+    sudo dnf install -y java-21-openjdk-devel maven
+
+Verify the installation:
+
+    java -version
+    javac -version
+    mvn -version
+
+### Running the Application
+
+Windows (PowerShell):
+
+    .\mvnw.cmd spring-boot:run
+
+Linux (RHEL / WSL2):
+
+    bash mvnw spring-boot:run
+
+Alternatively, using standalone Maven:
+
+    mvn spring-boot:run
+
+### Testing the API
+
+    curl "http://localhost:8080/api/v1/temperatures/fahrenheit?celsius=20"
+
+Expected response:
+
+    68.0
+
+### Environment Compatibility
+
+The application uses Java 21 LTS and is designed to run
+on both Windows and Linux (including WSL2).
+
+The JDK vendor and patch version may differ between
+environments.
