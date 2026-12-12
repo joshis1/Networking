@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shri's API Playground</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        main {
+            background: #1e293b;
+            padding: 32px;
+            border-radius: 16px;
+            width: min(340px, 80vw);
+            text-align: center;
+        }
+        input, button {
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            box-sizing: border-box;
+            width: 100%;
+        }
+        button {
+            background: #38bdf8;
+            cursor: pointer;
+        }
+        #result {
+            font-size: 36px;
+            color: #38bdf8;
+        }
+        footer {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Temperature Converter</h1>
+    <p>Shri's API Playground</p>
+
+    <input id="celsius" type="number"
+           value="20" aria-label="Celsius">
+
+    <button onclick="convert()">Convert to Fahrenheit</button>
+
+    <p id="result" aria-live="polite">--</p>
+
+    <footer>
+        Spring Boot | REST API | AWS Elastic Beanstalk
+    </footer>
+</main>
+
+<script>
+    async function convert() {
+        const celsius = document.getElementById("celsius").value;
+        const result = document.getElementById("result");
+
+        if (celsius === "") {
+            result.textContent = "Enter a temperature";
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                `/api/v1/temperatures/fahrenheit?celsius=${encodeURIComponent(celsius)}`
+            );
+
+            if (!response.ok) {
+                throw new Error("API request failed");
+            }
+
+            const fahrenheit = await response.json();
+            result.textContent = Number(fahrenheit).toFixed(1) + " °F";
+        } catch (error) {
+            result.textContent = "Conversion failed";
+        }
+    }
+</script>
+</body>
+</html>
