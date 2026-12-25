@@ -1,0 +1,52 @@
+# .NET / MSBuild output at any project depth
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+[Pp]ublish/
+*.binlog
+
+# Visual Studio, Rider and VS Code local settings
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.rsuser
+*.sln.docstates
+*.DotSettings.user
+
+# Test, coverage, diagnostics and local logs
+[Tt]est[Rr]esults/
+coverage/
+*.coverage
+*.coveragexml
+*.trx
+*.log
+*.dmp
+
+# Local packages and deployment profiles
+*.nupkg
+*.snupkg
+*.pubxml
+*.pubxml.user
+*.publishsettings
+
+# Local overrides and private key material
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+secrets.json
+*.pfx
+*.p12
+*.key
+*.pem
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Keep the project, source, HTTP examples and non-secret template settings.
+# Review appsettings*.json, Properties/launchSettings.json and *.http before staging.
